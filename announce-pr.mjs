@@ -1,6 +1,6 @@
 // Announces a merged pull request in an Apron room as a bot, with a link
 // preview (`og`) built from the pull request itself. The entry point of the
-// action in action.yml, run on `pull_request_target` (or `pull_request`)
+// action in action.yml, run on `pull_request` (or `pull_request_target`)
 // `closed`: reads the event from GITHUB_EVENT_PATH and the `token`,
 // `room-id`, `server-url`, and `template` inputs from the environment. Fails
 // without a server URL or with an unknown template placeholder, and does
