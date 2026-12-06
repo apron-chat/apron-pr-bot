@@ -20,7 +20,7 @@ secret keeps it away from other jobs), and add a workflow:
 name: Announce
 
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
     branches: [main]
 
@@ -42,10 +42,13 @@ jobs:
           room-id: ${{ vars.APRON_ROOM_ID }}
 ```
 
-`pull_request_target` runs with secrets even for pull requests from forks.
-The action never checks out or runs the pull request's code: the pull
-request's text reaches it only as event JSON data. It also works on
-`pull_request` `closed`, where forks get no secrets and so skip posting.
+On `pull_request`, a pull request from a branch of the repository runs with
+the secret, and one from a fork gets no secrets, so it is merged without an
+announcement. To announce those too, use `pull_request_target`, which runs
+with secrets even for forks. GitHub restricts it on public repositories by
+default, and a workflow on it fails to start until an Actions policy allows
+it. The action never checks out or runs the pull request's code under either
+trigger: the pull request's text reaches it only as event JSON data.
 
 ## Inputs
 
